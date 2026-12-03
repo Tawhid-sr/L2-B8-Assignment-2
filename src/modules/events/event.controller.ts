@@ -7,7 +7,7 @@ import { eventInputValidator } from "./event.validator";
 const getAllEvents = async (req: Request, res: Response) => {
 	const parsed = eventInputValidator.queryValidator.safeParse(req.query.search);
 	if (!parsed.success) {
-		throwError(400, parsed.error.issues[0]?.message ?? "Validation Error");
+		throwError(400, parsed.error?.issues[0]?.message ?? "Validation Error");
 	}
 	const result = await eventService.getAllEvents(parsed.data);
 	sendResponse(res, {
@@ -21,7 +21,7 @@ const getAllEvents = async (req: Request, res: Response) => {
 const getEventById = async (req: Request, res: Response) => {
 	const parsed = eventInputValidator.paramValidator.safeParse(req.params.id);
 	if (!parsed.success) {
-		throwError(400, parsed.error.issues[0]?.message ?? "Validation Error");
+		throwError(400, parsed.error?.issues[0]?.message ?? "Validation Error");
 	}
 	const result = await eventService.getEventById(parsed.data as number);
 	sendResponse(res, {

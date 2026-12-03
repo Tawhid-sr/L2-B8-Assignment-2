@@ -13,8 +13,12 @@ const verifyJwtToken: RequestHandler = async (
 		return throwError(401, "Access Denied! Token not found!");
 	}
 
+	const token = authHeader.startsWith("Bearer ")
+		? authHeader.slice(7)
+		: authHeader;
+
 	try {
-		const decoded = verifyToken(authHeader);
+		const decoded = verifyToken(token);
 		req.user = decoded as JwtPayload;
 		next();
 	} catch {
