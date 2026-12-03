@@ -17,7 +17,8 @@ app.get("/", (_req: Request, res: Response) => {
 	});
 });
 
-app.use("/api/v1", authRoute);
+app.use("/api/auth", authRoute);
+app.use("/api/events", eventRouter);
 
 app.use(notFound);
 app.use(globalErrorHandler);

@@ -4,7 +4,7 @@ export const SignupValidator = z
 	.object({
 		name: z.string().min(1),
 		email: z.email(),
-		password: z.string().min(8),
+		password: z.string().min(3),
 		role: z.enum(["attendee", "organizer"]).default("attendee"),
 	})
 	.strict();

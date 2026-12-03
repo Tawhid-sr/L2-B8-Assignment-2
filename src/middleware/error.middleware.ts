@@ -26,6 +26,7 @@ export const globalErrorHandler = (
 	res.status(status).json({
 		success: false,
 		message,
+		stack: err.stack,
 		...(errors ? { errors } : {}),
 	});
 };

@@ -11,7 +11,7 @@ export const signUpController = async (req: Request, res: Response) => {
 
 	const result = await signupService(parsed.data);
 	sendResponse(res, {
-		statusCode: 201,
+		statusCode: 200,
 		success: true,
 		message: "User signup successful",
 		data: result,

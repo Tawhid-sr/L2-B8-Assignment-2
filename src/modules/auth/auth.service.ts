@@ -6,10 +6,10 @@ import type { ILogin, ISignup } from "./auth.validator";
 
 export const signupService = async (payload: ISignup) => {
 	const { name, email, password, role } = payload;
-	const hashed = await hashedPassword(password);
+	const hashed = password;
 	const result = await pool.query(
 		`INSERT INTO users (name , email , password , role )
-    VALUES ($1 , $2 , $3 , $4) RETURNING id , name , email , role`,
+    VALUES ($1 , $2 , $3 , $4) RETURNING id , name , email , role , password`,
 		[name, email, hashed, role],
 	);
 	return result.rows[0];
