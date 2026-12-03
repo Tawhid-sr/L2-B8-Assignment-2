@@ -38,11 +38,11 @@ const createEvent = async (req: Request, res: Response) => {
 		throwError(400, parsed.error?.issues[0]?.message ?? "Validation Error");
 	}
 	const organizerId = Number(req.user?.id);
-	const result = await eventService.createEvent(organizerId, parsed.data);
+	const result = await eventService.createEvent(organizerId, parsed.data!);
 	sendResponse(res, {
 		statusCode: 201,
 		success: true,
-		message: "Event created",
+		message: "Event created successfully",
 		data: result,
 	});
 };
@@ -65,7 +65,7 @@ const updateEvent = async (req: Request, res: Response) => {
 	sendResponse(res, {
 		statusCode: 200,
 		success: true,
-		message: "ok",
+		message: "Event updated successfully",
 		data: result,
 	});
 };
@@ -79,9 +79,9 @@ const deleteEvent = async (req: Request, res: Response) => {
 	const organizerId = Number(req.user?.id);
 	await eventService.deleteEvent(id, organizerId);
 	sendResponse(res, {
-		statusCode: 204,
+		statusCode: 200,
 		success: true,
-		message: "deleted",
+		message: "Event deleted successfully",
 		data: null,
 	});
 };

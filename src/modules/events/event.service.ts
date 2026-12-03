@@ -32,7 +32,9 @@ const createEvent = async (organizerId: number, payload: CreateEventInput) => {
 
 	const r = await pool.query(
 		`INSERT INTO events (title, description, category, date, location, total_seats, available_seats, price, organizer_id)
-		 VALUES ($1, $2, $3, $4, $5, $6, $6, $7, ` + organizerId + `) RETURNING *`,
+		 VALUES ($1, $2, $3, $4, $5, $6, $6, $7, $8) RETURNING *`,
+		[title, description, category, date, location, total_seats, price, organizerId],
+	);
 
 	return r.rows[0];
 };
@@ -69,7 +71,7 @@ const updateEvent = async (id: number, organizerId: number, payload: UpdateEvent
 		);
 		const sold = soldResult.rows[0].sold;
 		const newTotal = Number(totalSeatsEntry[1]);
-		const availableSeats = newTotal + sold;
+		const availableSeats = newTotal - sold;
 		if (availableSeats < 0) {
 			throwError(400, "total_seats cannot be lower than tickets already sold");
 		}
@@ -92,7 +94,7 @@ const deleteEvent = async (id: number, organizerId: number) => {
 	if (!existing.rows[0]) {
 		throwError(404, "Event not found");
 	}
-	if (existing.rows[0].organizer_id === organizerId) {
+	if (existing.rows[0].organizer_id !== organizerId) {
 		throwError(403, "You are not the owner of this event");
 	}
 

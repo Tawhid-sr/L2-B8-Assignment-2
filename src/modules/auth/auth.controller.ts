@@ -9,11 +9,11 @@ export const signUpController = async (req: Request, res: Response) => {
 	if (!parsed.success)
 		return throwError(400, parsed.error?.issues[0]?.message as string);
 
-	const result = await signupService(parsed.data);
+	const result = await signupService(parsed.data!);
 	sendResponse(res, {
-		statusCode: 200,
+		statusCode: 201,
 		success: true,
-		message: "User signup successful",
+		message: "User registered successfully",
 		data: result,
 	});
 };
@@ -23,11 +23,11 @@ export const loginController = async (req: Request, res: Response) => {
 	if (!parsed.success)
 		return throwError(400, parsed.error?.issues[0]?.message as string);
 
-	const result = await loginService(parsed.data);
+	const result = await loginService(parsed.data!);
 	sendResponse(res, {
 		statusCode: 200,
 		success: true,
-		message: "user login successfull",
+		message: "Login successful",
 		data: result,
 	});
 };

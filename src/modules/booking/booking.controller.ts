@@ -10,11 +10,11 @@ const bookEvent = async (req: Request, res: Response) => {
 		throwError(400, parsed.error?.issues[0]?.message ?? "Validation Error");
 	}
 	const userId = Number(req.user?.id);
-	const result = await bookingService.bookEvent(userId, parsed.data);
+	const result = await bookingService.bookEvent(userId, parsed.data!);
 	sendResponse(res, {
-		statusCode: 200,
+		statusCode: 201,
 		success: true,
-		message: "booked",
+		message: "Tickets booked successfully",
 		data: result,
 	});
 };

@@ -11,7 +11,7 @@ const bookEvent = async (userId: number, payload: BookEventInput) => {
 	}
 	const event = eventResult.rows[0];
 
-	if (event.organizer_id !== userId) {
+	if (event.organizer_id === userId) {
 		throwError(403, "Organizer cannot book their own event");
 	}
 	if (new Date(event.date) <= new Date()) {
@@ -24,7 +24,7 @@ const bookEvent = async (userId: number, payload: BookEventInput) => {
 	const client = await pool.connect();
 	try {
 		await client.query(`BEGIN`);
-		const total_price = 0;
+		const total_price = Number(event.price) * tickets_booked;
 		await client.query(`UPDATE events SET available_seats = available_seats - $1 WHERE id = $2`, [tickets_booked, event_id]);
 		const bookingResult = await client.query(
 			`INSERT INTO bookings (event_id, attendee_id, tickets_booked, total_price) VALUES ($1, $2, $3, $4) RETURNING *`,
@@ -91,6 +91,11 @@ const cancelBooking = async (bookingId: number, userId: number) => {
 		`UPDATE bookings SET status = 'cancelled', updated_at = NOW() WHERE id = $1 RETURNING *`,
 		[bookingId],
 	);
+	await pool.query(
+		`UPDATE events SET available_seats = available_seats + $1, updated_at = NOW() WHERE id = $2`,
+		[booking.tickets_booked, booking.event_id],
+	);
+
 	return r.rows[0];
 };
 
